@@ -1,18 +1,21 @@
-package org.firstinspires.ftc.teamcode.subsystems;
+package org.firstinspires.ftc.teamcode.subsystems.shootersubsystem;
 
+
+import static org.firstinspires.ftc.teamcode.Utilities.shooterConstants.shooterCoeffs;
+import static org.firstinspires.ftc.teamcode.Utilities.shooterConstants.shooterkS;
+import static org.firstinspires.ftc.teamcode.Utilities.shooterConstants.shooterkV;
 
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.controller.PIDFController;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.utilities.Alliance;
+import org.firstinspires.ftc.teamcode.Utilities.Alliance;
 
 import java.util.function.DoubleSupplier;
 
@@ -26,13 +29,11 @@ public class shooterSubsystem extends SubsystemBase {
 
 
     PIDFController shooterController;
-    PIDFCoefficients shooterCoeffs = new PIDFCoefficients(0.015,0,0,0);
 
     Telemetry telemetry;
 
     double feedforward = 0;
 
-    public double shooterkV = 0.00036;
 
     public DoubleSupplier shooterTarget = () -> 0;
 
@@ -81,30 +82,29 @@ public class shooterSubsystem extends SubsystemBase {
 
     @Override
     public void periodic() {
-
-
         double sTarget = shooterTarget.getAsDouble();
-
-        shooterController.setSetPoint(sTarget);
-
         double motorVel = -shootR.getVelocity();
-        double shooterTargetPwr = (shooterkV * sTarget) + shooterController.calculate(motorVel);
 
+        double shooterTargetPwr = 0.0;
+        if (sTarget > 10) {
+            shooterController.setSetPoint(sTarget);
+            double feedForward = (shooterkV * sTarget) + Math.copySign(shooterkS, sTarget);
+            shooterTargetPwr = feedForward + shooterController.calculate(motorVel);
+        } else {
+            shooterController.reset();
+            shooterTargetPwr = 0.0;
+        }
+
+// Limita la potencia a [-1.0, 1.0]
+        shooterTargetPwr = Math.max(-1.0, Math.min(1.0, shooterTargetPwr));
 
         shootR.setPower(shooterTargetPwr);
         shootL.setPower(-shooterTargetPwr);
 
-        shooterError = (sTarget - motorVel);
+        shooterError = sTarget - motorVel;
 
-
-
-        telemetry.addLine("-----------------------------");
-        telemetry.addData("shooterTargetPwr", shooterTargetPwr);
-        telemetry.addData("shooterTarget", sTarget);
-        telemetry.addData("shooterError", shooterError);
-        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("shooterTarget", shooterTarget);
-
-
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("shooterTarget", sTarget);
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("shooterVel", motorVel);
     }
 
     public void setShooterTarget(double target) {

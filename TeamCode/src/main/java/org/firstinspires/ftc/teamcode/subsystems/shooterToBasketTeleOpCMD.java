@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.util.Range;
 import com.seattlesolvers.solverslib.command.CommandBase;
 import com.seattlesolvers.solverslib.util.InterpLUT;
 
+import org.firstinspires.ftc.teamcode.subsystems.shootersubsystem.shooterSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.turret.turretSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.vision.VisionSubsystem;
 

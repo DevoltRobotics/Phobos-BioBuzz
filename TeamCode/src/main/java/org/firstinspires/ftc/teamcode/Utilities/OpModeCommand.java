@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.utilities;
+package org.firstinspires.ftc.teamcode.Utilities;
 
 import com.bylazar.telemetry.JoinedTelemetry;
 import com.bylazar.telemetry.PanelsTelemetry;
@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.vision.VisionSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.pedroPathingSubsystem;
-import org.firstinspires.ftc.teamcode.subsystems.shooterSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.shootersubsystem.shooterSubsystem;
 
 public abstract class OpModeCommand extends OpMode {
 
@@ -80,7 +80,7 @@ public abstract class OpModeCommand extends OpMode {
 
         register(
                 pedroSb = new pedroPathingSubsystem(follower, telemetry, currentAlliance),
-                intakeSb = new IntakeSubsystem(hardwareMap),
+                intakeSb = new IntakeSubsystem(hardwareMap, telemetry),
                 shooterSb = new shooterSubsystem(hardwareMap, telemetry, follower, currentAlliance, isAuto),
                 VisionSb = new VisionSubsystem(hardwareMap, telemetry, currentAlliance, isAuto, follower)
 

@@ -10,8 +10,8 @@ import org.firstinspires.ftc.teamcode.subsystems.intake.moveIntakeTeleOpCMD;
 import org.firstinspires.ftc.teamcode.subsystems.pedroPathingSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.turret.turretDefaultTeleopCMD;
 import org.firstinspires.ftc.teamcode.subsystems.turret.turretSubsystem;
-import org.firstinspires.ftc.teamcode.utilities.Alliance;
-import org.firstinspires.ftc.teamcode.utilities.OpModeCommand;
+import org.firstinspires.ftc.teamcode.Utilities.Alliance;
+import org.firstinspires.ftc.teamcode.Utilities.OpModeCommand;
 
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.InstantCommand;
@@ -52,11 +52,11 @@ public abstract class Teleop extends OpModeCommand {
 
         /// TORRETA (bumpers de la garra)
 
-        turretSb = new turretSubsystem(hardwareMap);
-        CommandScheduler.getInstance().registerSubsystem(turretSb);
-        turretSb.setAngle(0);
+       // turretSb = new turretSubsystem(hardwareMap);
+       // CommandScheduler.getInstance().registerSubsystem(turretSb);
+        //turretSb.setAngle(0);
 
-        CommandScheduler.getInstance().setDefaultCommand(turretSb, new turretDefaultTeleopCMD(turretSb, VisionSb, () -> isTurretManual, gamepad2));
+       // CommandScheduler.getInstance().setDefaultCommand(turretSb, new turretDefaultTeleopCMD(turretSb, VisionSb, () -> isTurretManual, gamepad2));
 
 
 
