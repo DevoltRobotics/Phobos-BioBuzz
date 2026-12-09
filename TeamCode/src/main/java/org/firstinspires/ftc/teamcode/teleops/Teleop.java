@@ -29,7 +29,7 @@ public abstract class Teleop extends OpModeCommand {
     GamepadEx chassis;
     GamepadEx garra;
     double angleOffSet;
-    static double shooterTarget = 2250;
+    static double shooterTarget = 1200;
     Boolean isTurretManual = true;
 
     turretSubsystem turretSb;
@@ -54,9 +54,9 @@ public abstract class Teleop extends OpModeCommand {
 
        // turretSb = new turretSubsystem(hardwareMap);
        // CommandScheduler.getInstance().registerSubsystem(turretSb);
-        //turretSb.setAngle(0);
+        turretSb.setAngle(0);
 
-       // CommandScheduler.getInstance().setDefaultCommand(turretSb, new turretDefaultTeleopCMD(turretSb, VisionSb, () -> isTurretManual, gamepad2));
+       CommandScheduler.getInstance().setDefaultCommand(turretSb, new turretDefaultTeleopCMD(turretSb, VisionSb, () -> isTurretManual, gamepad2));
 
 
 

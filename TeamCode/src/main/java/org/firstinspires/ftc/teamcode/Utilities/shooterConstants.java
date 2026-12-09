@@ -15,7 +15,7 @@ public class shooterConstants {
     public static double nominalProjectileSpeed = 0.2;
 
     public static PIDFCoefficients shooterCoeffs = new PIDFCoefficients(0.001, 0, 0, 0);
-    public static double shooterkV = 0.00036;
+    public static double shooterkV = 0.0048;
     public static double shooterkS = 0.0; // Sube ligeramente (ej. 0.02 - 0.08) si cuesta arrancar
 
 

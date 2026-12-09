@@ -76,7 +76,7 @@ public class turretDefaultTeleopCMD extends CommandBase {
 
         }
 
-        Double tX = visionSb.getAllianceTX();
+      //  Double tX = visionSb.getAllianceTX();
 
         /*if (turretSb.realIsManual) {
             if (gamepad.right_bumper) {
@@ -95,13 +95,7 @@ public class turretDefaultTeleopCMD extends CommandBase {
 
         double target = turretSb.getTargetAngle();
 
-        if (tX != null){
-            double llTarget = turretSb.llPidf.calculate(tX);
-            target -= llTarget;
-
-            PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("llTarget", llTarget);
-
-        } else if (gamepad.right_bumper) {
+      if (gamepad.right_bumper) {
             waitAimTimer.reset();
             target += manualIncrement;
 

@@ -81,8 +81,8 @@ public abstract class OpModeCommand extends OpMode {
         register(
                 pedroSb = new pedroPathingSubsystem(follower, telemetry, currentAlliance),
                 intakeSb = new IntakeSubsystem(hardwareMap, telemetry),
-                shooterSb = new shooterSubsystem(hardwareMap, telemetry, follower, currentAlliance, isAuto),
-                VisionSb = new VisionSubsystem(hardwareMap, telemetry, currentAlliance, isAuto, follower)
+                shooterSb = new shooterSubsystem(hardwareMap, telemetry, follower, currentAlliance, isAuto)
+               // VisionSb = new VisionSubsystem(hardwareMap, telemetry, currentAlliance, isAuto, follower)
 
 
         );

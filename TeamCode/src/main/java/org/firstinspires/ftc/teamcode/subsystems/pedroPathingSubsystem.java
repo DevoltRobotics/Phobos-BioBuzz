@@ -94,8 +94,8 @@ public class pedroPathingSubsystem extends SubsystemBase {
                 }
 
                 DrivePowers powers = ManualDrive.fieldCentric(
-                        -gamepad.left_stick_y*multiplier,
-                        -gamepad.left_stick_x*multiplier,
+                        gamepad.left_stick_y*multiplier,
+                        gamepad.left_stick_x*multiplier,
                         -gamepad.right_stick_x*multiplier,
                         follower.pose().heading()
                 );

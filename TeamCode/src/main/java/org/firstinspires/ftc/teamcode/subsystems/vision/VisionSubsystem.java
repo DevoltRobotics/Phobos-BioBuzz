@@ -11,7 +11,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Utilities.Alliance;
 
 public class VisionSubsystem extends SubsystemBase {
-
+/*
     public Limelight3A ll;
 
     public static int limelightTaRatio = 100;
@@ -90,5 +90,7 @@ public class VisionSubsystem extends SubsystemBase {
         return null;
     }
 
-
+*/
 }
+
+

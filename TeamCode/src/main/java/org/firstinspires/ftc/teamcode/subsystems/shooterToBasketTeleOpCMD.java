@@ -35,14 +35,14 @@ public class shooterToBasketTeleOpCMD extends CommandBase {
 
     private final shooterSubsystem shooterSb;
 
-    private final VisionSubsystem visionSb;
+    //private final VisionSubsystem visionSb;
 
     private final turretSubsystem turretSb;
 
     public shooterToBasketTeleOpCMD(shooterSubsystem shooterSb, VisionSubsystem visionSb, turretSubsystem turretSb, Double provTarget) {
         this.shooterSb = shooterSb;
 
-        this.visionSb = visionSb;
+        //this.visionSb = visionSb;
 
         this.turretSb = turretSb;
 
@@ -54,7 +54,7 @@ public class shooterToBasketTeleOpCMD extends CommandBase {
 
     @Override
     public void execute() {
-        Double TargetA = visionSb.getAllianceTA();
+       /*Double TargetA = visionSb.getAllianceTA();
 
         if (TargetA != null) {
             double targetA = Range.clip(TargetA, 24.5, 200);
@@ -66,12 +66,15 @@ public class shooterToBasketTeleOpCMD extends CommandBase {
             double tagSizeDistance = Range.clip(distanceLUT.get(turretSb.getDistanceToGoal()), 50.5, 154);
 
             shooterSb.shooterTarget = vsFunc.get(tagSizeDistance);
-        }
+
         */
+        }
+
+
 
 
 
     }
 
-}
-}
+
+
