@@ -88,7 +88,7 @@ public class shooterSubsystem extends SubsystemBase {
         double shooterTargetPwr = 0.0;
         if (sTarget > 10) {
             shooterController.setSetPoint(sTarget);
-            double feedForward = (shooterkV * sTarget) + Math.copySign(shooterkS, sTarget);
+            double feedForward = (shooterkV * sTarget);// + Math.copshooterkS, sTargetySign();
             shooterTargetPwr = feedForward + shooterController.calculate(motorVel);
         } else {
             shooterController.reset();

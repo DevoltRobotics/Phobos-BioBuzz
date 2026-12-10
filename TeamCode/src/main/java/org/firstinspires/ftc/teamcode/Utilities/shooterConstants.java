@@ -14,8 +14,8 @@ public class shooterConstants {
     public static Pose redHive2 = new Pose(57,83,0);
     public static double nominalProjectileSpeed = 0.2;
 
-    public static PIDFCoefficients shooterCoeffs = new PIDFCoefficients(0.001, 0, 0, 0);
-    public static double shooterkV = 0.0048;
+    public static PIDFCoefficients shooterCoeffs = new PIDFCoefficients(0.005, 0, 0, 0);
+    public static double shooterkV = 0.0005;
     public static double shooterkS = 0.0; // Sube ligeramente (ej. 0.02 - 0.08) si cuesta arrancar
 
 
@@ -53,6 +53,6 @@ public class shooterConstants {
 
     public static int lowerLimit = -110;
 
-    public static int manualIncrement = 5;
+    public static int manualIncrement = -3;
 
 }

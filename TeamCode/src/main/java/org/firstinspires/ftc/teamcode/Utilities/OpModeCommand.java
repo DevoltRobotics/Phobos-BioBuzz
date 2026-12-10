@@ -12,6 +12,7 @@ import com.seattlesolvers.solverslib.command.Subsystem;
 
 import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.turret.turretSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.vision.VisionSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.pedroPathingSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.shootersubsystem.shooterSubsystem;
@@ -27,6 +28,7 @@ public abstract class OpModeCommand extends OpMode {
     public final boolean isAuto;
 
     public VisionSubsystem VisionSb;
+    public turretSubsystem turretSb;
 
     public pedroPathingSubsystem pedroSb;
     public shooterSubsystem shooterSb;
@@ -79,6 +81,7 @@ public abstract class OpModeCommand extends OpMode {
         //Drawing.init();
 
         register(
+                turretSb = new turretSubsystem(hardwareMap),
                 pedroSb = new pedroPathingSubsystem(follower, telemetry, currentAlliance),
                 intakeSb = new IntakeSubsystem(hardwareMap, telemetry),
                 shooterSb = new shooterSubsystem(hardwareMap, telemetry, follower, currentAlliance, isAuto)

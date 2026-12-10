@@ -16,8 +16,6 @@ public class turretDefaultTeleopCMD extends CommandBase {
 
     private final turretSubsystem turretSb;
 
-    private final VisionSubsystem visionSb;
-
     BooleanSupplier isManual;
 
     BooleanSupplier isClose;
@@ -32,10 +30,9 @@ public class turretDefaultTeleopCMD extends CommandBase {
 
     private final ElapsedTime waitAimTimer;
 
-    public turretDefaultTeleopCMD(turretSubsystem turretSb, VisionSubsystem visionSb, BooleanSupplier isManual, Gamepad gamepad) {
+    public turretDefaultTeleopCMD(turretSubsystem turretSb, BooleanSupplier isManual, Gamepad gamepad) {
         this.turretSb = turretSb;
 
-        this.visionSb = visionSb;
 
         this.gamepad = gamepad;
 
@@ -95,11 +92,11 @@ public class turretDefaultTeleopCMD extends CommandBase {
 
         double target = turretSb.getTargetAngle();
 
-      if (gamepad.right_bumper) {
+      if (gamepad.left_bumper) {
             waitAimTimer.reset();
             target += manualIncrement;
 
-        } else if (gamepad.left_bumper) {
+        } else if (gamepad.right_bumper) {
             waitAimTimer.reset();
             target -= manualIncrement;
 

@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems.shootersubsystem;
 
 import static org.firstinspires.ftc.teamcode.Utilities.shooterConstants.kTurretvel;
+import static org.firstinspires.ftc.teamcode.Utilities.shooterConstants.manualIncrement;
 import static org.firstinspires.ftc.teamcode.Utilities.shooterConstants.nominalProjectileSpeed;
 import static org.firstinspires.ftc.teamcode.Utilities.shooterConstants.redHive1;
 import static org.firstinspires.ftc.teamcode.Utilities.shooterConstants.redHive2;
@@ -10,6 +11,7 @@ import com.bylazar.telemetry.PanelsTelemetry;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Vector;
+import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.util.Range;
 import com.seattlesolvers.solverslib.command.CommandBase;
 import com.seattlesolvers.solverslib.geometry.Pose2d;
@@ -66,22 +68,21 @@ public class aimCMD extends CommandBase {
     public static int extraOffset = 0;
 
 
-
+    Gamepad gamepad;
 
 
     BooleanSupplier isShooting;
-
+    boolean manualTurret = false;
     boolean reAnguled = false;
 
-    public aimCMD(shooterSubsystem shooterSubsystem, Follower follower, turretSubsystem turretSb) {
+    public aimCMD(shooterSubsystem shooterSubsystem, Follower follower, turretSubsystem turretSb, Gamepad gamepad) {
 
         this.shooterSb = shooterSubsystem;
 
         this.isShooting = ()->false;
 
         this.follower = follower;
-
-
+        this.gamepad = gamepad;
         this.turretSb = turretSb;
 
         hive1 = Alliance.RED.equals(shooterSb.alliance) ? redHive1 : redHive1.invert();
@@ -110,10 +111,10 @@ public class aimCMD extends CommandBase {
         PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("shooterPose", shooterPose);
 
         if (shooterPose.getY() < 72) {
-       currentHive = hive1;
+            currentHive = hive1;
 
         } else {
-         currentHive = hive2;
+            currentHive = hive2;
         }
         Vector robotVelocity = shooterSb.follower.velocity().toVector();
         Translation2d goalPosition = new Translation2d(currentHive.x(), currentHive.y());
@@ -130,19 +131,77 @@ public class aimCMD extends CommandBase {
 
 // 4. Calcular la posición "futura" o virtual de la meta basada en el movimiento del robot
 // (El robot se mueve, por lo que el objetivo relativo cambia)
-        double compensatedGoalX = goalPosition.getX() - (robotVelX * estimatedTimeOfFlight);
-        double compensatedGoalY = goalPosition.getY() - (robotVelY * estimatedTimeOfFlight);
 
-        Translation2d compensatedGoal = new Translation2d(compensatedGoalX, compensatedGoalY);
+        // double compensatedGoalX = goalPosition.getX() - (robotVelX * estimatedTimeOfFlight);
+        //double compensatedGoalY = goalPosition.getY() - (robotVelY * estimatedTimeOfFlight);
+
+        Translation2d compensatedGoal = new Translation2d(goalPosition.getX(), goalPosition.getY());
         Translation2d adjustedRobotToGoal = compensatedGoal.minus(robotPosition);
 
         double targetAngleRad = Math.atan2(adjustedRobotToGoal.getY(), adjustedRobotToGoal.getX());
 
-        double turretAngleRad = targetAngleRad - shooterPose.getHeading();
+        // el 0 de la torreta apunta hacia atras (heading + PI)
+        double turretAngleRad = targetAngleRad - (shooterPose.getHeading() + Math.PI);
 
-        double turretAngleDeg = Math.toDegrees(angleWrap(turretAngleRad));
+        // positivo de la torreta invertido
+        double turretAngleDeg = angleWrapDegree(-Math.toDegrees(angleWrap(turretAngleRad)));
 
-        turretSb.setAngle(turretAngleDeg);
+        if (gamepad.a){
+            manualTurret = true;
+        } else if (gamepad.b) {
+            manualTurret = false;
+        }
+        double finalTargetTurret = turretSb.targetAngle;
+
+
+        if (manualTurret){
+            if (gamepad.right_bumper) {
+                finalTargetTurret += manualIncrement;
+
+            } else if (gamepad.left_bumper) {
+                finalTargetTurret -= manualIncrement;
+
+            }
+        }else {
+            finalTargetTurret = turretAngleDeg;
+        }
+        turretSb.setAngle(finalTargetTurret);
+
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/manualTurret", manualTurret);
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/currentHive_x", currentHive != null ? currentHive.x() : Double.NaN);
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/currentHive_y", currentHive != null ? currentHive.y() : Double.NaN);
+
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/robotX", shooterSb.follower.pose().x());
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/robotY", shooterSb.follower.pose().y());
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/heading_rad", shooterSb.follower.pose().heading());
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/heading_deg", Math.toDegrees(shooterSb.follower.pose().heading()));
+
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/shooterX", shooterX);
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/shooterY", shooterY);
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/shooterPose", shooterPose);
+
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/goalX", goalPosition.getX());
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/goalY", goalPosition.getY());
+
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/toGoalX", robotToGoal.getX());
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/toGoalY", robotToGoal.getY());
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/distance", distance);
+
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/robotVelX", robotVelX);
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/robotVelY", robotVelY);
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/nominalProjectileSpeed", nominalProjectileSpeed);
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/estimatedTimeOfFlight", estimatedTimeOfFlight);
+
+        // PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/compensatedGoalX", compensatedGoalX);
+        // PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/compensatedGoalY", compensatedGoalY);
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/adjToGoalX", adjustedRobotToGoal.getX());
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/adjToGoalY", adjustedRobotToGoal.getY());
+
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/targetAngleRad", targetAngleRad);
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/targetAngleDeg", Math.toDegrees(targetAngleRad));
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/turretAngleDeg", turretAngleDeg);
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("aim/turretTargetAngle", turretSb.targetAngle);
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().update();
     }
 
 

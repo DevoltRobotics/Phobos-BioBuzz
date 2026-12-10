@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.bylazar.field.FieldManager;
+import com.bylazar.field.PanelsField;
+import com.bylazar.field.Style;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
@@ -25,7 +28,9 @@ public class pedroPathingSubsystem extends SubsystemBase {
 
         public Follower follower;
 
-        public static double slowModeMultiplier = 0.4;
+        public static double slowModeMultiplier = 0.2;
+    Pose hivepos;
+    FieldManager field = PanelsField.INSTANCE.getField();
 
 
 
@@ -35,7 +40,16 @@ public class pedroPathingSubsystem extends SubsystemBase {
 
         Alliance alliance;
 
-        public pedroPathingSubsystem(Follower follower, Telemetry telemetry, Alliance alliance) {
+    double targetAngle;
+    double distance;
+
+    FieldManager field1 = PanelsField.INSTANCE.getField();
+    Style robotStyle = new Style("", "#3F31B5",0.75);
+    Style goalStyle = new Style("", "#FFEE8C",0.75);
+    Style pathStyle = new Style("", "#DB91EF",0.75);
+
+
+    public pedroPathingSubsystem(Follower follower, Telemetry telemetry, Alliance alliance) {
             this.follower = follower;
 
             this.telemetry = telemetry;
@@ -43,14 +57,57 @@ public class pedroPathingSubsystem extends SubsystemBase {
 
         }
 
-        @Override
-        public void periodic() {
-        /*telemetryM.debug("x:" + follower.getPose().getX());
-        telemetryM.debug("y:" + follower.getPose().getY());
-        telemetryM.debug("heading:" + follower.getPose().getHeading());
-        telemetryM.debug("total heading:" + follower.getTotalHeading());
+    @Override
+    public void periodic() {
+        follower.update();
 
-         */
+        Pose robotpos = follower.pose();
+
+        if (alliance == Alliance.RED) {
+            if (robotpos.y() < 70) {
+                hivepos = new Pose(57.5, 56);
+            } else {
+                hivepos = new Pose(57.5, 82);
+            }
+        } else {
+            if (robotpos.y() > 70) {
+                hivepos = new Pose(84, 82);
+            } else {
+                hivepos = new Pose(84, 56);
+            }
+        }
+
+        double dx = hivepos.x() - robotpos.x();
+        double dy = hivepos.y() - robotpos.y();
+
+        targetAngle = Math.atan2(dy, dx);
+        distance = Math.hypot(dx, dy);
+
+        field.setStyle(robotStyle);
+        field.moveCursor(robotpos.x(), robotpos.y());
+        field.circle(9);
+        field.line(robotpos.x() + 9 * Math.cos(robotpos.heading()), robotpos.y() + 9 * Math.sin(robotpos.heading()));
+
+        field.setStyle(goalStyle);
+
+        field.line(robotpos.x() + 9 * Math.cos(targetAngle), robotpos.y() + 9 * Math.sin(targetAngle));
+
+        field.moveCursor(hivepos.x(), hivepos.y());
+        field.circle(4);
+
+        if(follower.currentPath() != null) {
+            Pose targetPose = follower.currentPath().endPose();
+
+            field.setStyle(pathStyle);
+
+            field.moveCursor(targetPose.x(), targetPose.y());
+            field.line(targetPose.x() + 9 * Math.cos(targetPose.heading()), targetPose.y() + 9 * Math.sin(targetPose.heading()));
+
+            field.moveCursor(targetPose.x(), targetPose.y());
+            field.circle(9);
+        }
+
+        field.update();
 
         }
 
@@ -62,27 +119,28 @@ public class pedroPathingSubsystem extends SubsystemBase {
 
 
 
-        public Command fieldCentricCmd(Gamepad gamepad, double angleOffset) {
-            return new FieldCentricCmd(gamepad, angleOffset);
+        public Command fieldCentricCmd(Gamepad gamepad, double angleOffset, Alliance alliance) {
+            return new FieldCentricCmd(gamepad, angleOffset, alliance);
         }
 
 
 
         class FieldCentricCmd extends CommandBase {
             Gamepad gamepad;
-
+            Alliance alliance;
             double angleOffset;
+            Pose cornerLeft = new Pose(5.825,135.75,0);
 
-            FieldCentricCmd(Gamepad gamepad, double angleOffset) {
+            FieldCentricCmd(Gamepad gamepad, double angleOffset, Alliance alliance) {
                 this.gamepad = gamepad;
-
+                this.alliance = alliance;
                 this.angleOffset = angleOffset;
                 addRequirements(pedroPathingSubsystem.this);
             }
 
             @Override
             public void initialize() {
-
+            cornerLeft = alliance.equals(Alliance.RED) ? cornerLeft : cornerLeft.invert();
             }
 
             @Override
@@ -94,16 +152,16 @@ public class pedroPathingSubsystem extends SubsystemBase {
                 }
 
                 DrivePowers powers = ManualDrive.fieldCentric(
-                        gamepad.left_stick_y*multiplier,
-                        gamepad.left_stick_x*multiplier,
+                        -gamepad.left_stick_y*multiplier,
+                        -gamepad.left_stick_x*multiplier,
                         -gamepad.right_stick_x*multiplier,
-                        follower.pose().heading()
+                        follower.pose().heading()+angleOffset
                 );
                 follower.manual(powers);
 
 
                 if (gamepad.yWasPressed()) {
-                    follower.setPose(new Pose(0,0,0));
+                    follower.setPose(cornerLeft);
             /*if (gamepad.yWasPressed()) {
                 follower.setPose(new Pose(follower.getPose().getX(), follower.getPose().getY(), angleOffset));
             }

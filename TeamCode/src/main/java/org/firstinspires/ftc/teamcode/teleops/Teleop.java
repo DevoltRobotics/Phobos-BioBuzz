@@ -8,6 +8,7 @@ import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 
 import org.firstinspires.ftc.teamcode.subsystems.intake.moveIntakeTeleOpCMD;
 import org.firstinspires.ftc.teamcode.subsystems.pedroPathingSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.shootersubsystem.aimCMD;
 import org.firstinspires.ftc.teamcode.subsystems.turret.turretDefaultTeleopCMD;
 import org.firstinspires.ftc.teamcode.subsystems.turret.turretSubsystem;
 import org.firstinspires.ftc.teamcode.Utilities.Alliance;
@@ -32,10 +33,12 @@ public abstract class Teleop extends OpModeCommand {
     static double shooterTarget = 1200;
     Boolean isTurretManual = true;
 
-    turretSubsystem turretSb;
 
     @Override
     public void initialize() {
+
+
+        angleOffSet = currentAlliance.equals(Alliance.RED) ? 0 : Math.toRadians(180);
 
         //follower.setPose(new Pose(7.5, 8.2, 0));
 
@@ -47,17 +50,15 @@ public abstract class Teleop extends OpModeCommand {
 
         ///CHASSIS
 
-        CommandScheduler.getInstance().setDefaultCommand(pedroSb, pedroSb.fieldCentricCmd(gamepad1, angleOffSet));
+        CommandScheduler.getInstance().setDefaultCommand(pedroSb, pedroSb.fieldCentricCmd(gamepad1, angleOffSet, currentAlliance));
 
 
         /// TORRETA (bumpers de la garra)
 
-       // turretSb = new turretSubsystem(hardwareMap);
-       // CommandScheduler.getInstance().registerSubsystem(turretSb);
         turretSb.setAngle(0);
 
-       CommandScheduler.getInstance().setDefaultCommand(turretSb, new turretDefaultTeleopCMD(turretSb, VisionSb, () -> isTurretManual, gamepad2));
-
+       //CommandScheduler.getInstance().setDefaultCommand(turretSb, new turretDefaultTeleopCMD(turretSb, () -> isTurretManual, gamepad2));
+       CommandScheduler.getInstance().setDefaultCommand(shooterSb, new aimCMD(shooterSb, follower, turretSb, gamepad2));
 
 
         /// //////////////////////////////////

@@ -13,9 +13,8 @@ import org.firstinspires.ftc.teamcode.Utilities.Alliance;
 public class auto2Tips {
 
     private Command autoCommand;
-
-    public AutoRed(Alliance alliance) {
-        super(alliance, true);
+/*    public auto2Tips(Alliance alliance) {
+        super(alliance);
     }
 
     @Override
@@ -64,5 +63,5 @@ public class auto2Tips {
     public Path park() {
         return Paths.curve(parkStart, parkControl1, park).linear(parkStart, park);
     }
-
+*/
 }
