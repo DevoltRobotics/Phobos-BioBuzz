@@ -124,7 +124,13 @@ public abstract class OpModeCommand extends OpMode {
 
 
     }
+    public void onStart() {
+    }
 
+    @Override
+    public void start() {
+        onStart();
+    }
     public void stop() {
         reset();
     }

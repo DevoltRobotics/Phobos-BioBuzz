@@ -57,8 +57,8 @@ public abstract class Teleop extends OpModeCommand {
 
         turretSb.setAngle(0);
 
-       //CommandScheduler.getInstance().setDefaultCommand(turretSb, new turretDefaultTeleopCMD(turretSb, () -> isTurretManual, gamepad2));
-       CommandScheduler.getInstance().setDefaultCommand(shooterSb, new aimCMD(shooterSb, follower, turretSb, gamepad2));
+       CommandScheduler.getInstance().setDefaultCommand(turretSb, new turretDefaultTeleopCMD(turretSb, () -> isTurretManual, gamepad2));
+       //CommandScheduler.getInstance().setDefaultCommand(shooterSb, new aimCMD(shooterSb, follower, turretSb, gamepad2));
 
 
         /// //////////////////////////////////
@@ -104,7 +104,27 @@ public abstract class Teleop extends OpModeCommand {
                 GamepadKeys.Button.X);
         flowerDown.whenPressed(new InstantCommand(() -> intakeSb.flowerDown()));
 
+        Button turretZero = new GamepadButton(
+                chassis,
+                GamepadKeys.Button.Y);
+        turretZero.whenPressed(new InstantCommand(() -> turretSb.setAngle(0)));
+        final double shooterStep = 50.0;
 
+        Button decreaseShooterTarget = new GamepadButton(
+                garra,
+                GamepadKeys.Button.DPAD_LEFT);
+        decreaseShooterTarget.whenPressed(new InstantCommand(() -> {
+            shooterTarget = Math.max(0.0, shooterTarget - shooterStep);
+            shooterSb.setShooterTarget(() -> shooterTarget);
+        }));
+
+        Button increaseShooterTarget = new GamepadButton(
+                garra,
+                GamepadKeys.Button.DPAD_RIGHT);
+        increaseShooterTarget.whenPressed(new InstantCommand(() -> {
+            shooterTarget = shooterTarget + shooterStep;
+            shooterSb.setShooterTarget(() -> shooterTarget);
+        }));
      /*   Button startShooter = new GamepadButton(
                 garra,
                 GamepadKeys.Button.B);
@@ -133,6 +153,8 @@ public abstract class Teleop extends OpModeCommand {
 
         telemetry.addLine("-----------------------------");
         telemetry.addData("EndPose", pedroPathingSubsystem.EndPose);
+        telemetry.addData("HeadingDeg", Math.toDegrees(pedroPathingSubsystem.EndPose.heading()));
+
         telemetry.addData("Torreta (°)", "%.1f", turretSb.getTargetAngle());
     }
 }

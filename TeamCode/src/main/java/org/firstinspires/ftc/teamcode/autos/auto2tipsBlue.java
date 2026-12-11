@@ -4,9 +4,9 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.Utilities.Alliance;
 @Autonomous
-public class autoreferenceblue extends AutoRed{
+public class auto2tipsBlue extends auto2Tips{
 
-    public autoreferenceblue() {
+    public auto2tipsBlue() {
         super(Alliance.BLUE);
 
     }

@@ -122,7 +122,11 @@ public class shooterSubsystem extends SubsystemBase {
 
     }
 
-
+    public void adjustShooterTarget(double delta) {
+        double currentTarget = shooterTarget.getAsDouble();
+        double updatedTarget = Math.max(0.0, currentTarget + delta);
+        shooterTarget = () -> updatedTarget;
+    }
 
 
 

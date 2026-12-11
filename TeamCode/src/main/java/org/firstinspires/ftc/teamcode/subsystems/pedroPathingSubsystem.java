@@ -129,7 +129,7 @@ public class pedroPathingSubsystem extends SubsystemBase {
             Gamepad gamepad;
             Alliance alliance;
             double angleOffset;
-            Pose cornerLeft = new Pose(5.825,135.75,0);
+            Pose cornerLeft;
 
             FieldCentricCmd(Gamepad gamepad, double angleOffset, Alliance alliance) {
                 this.gamepad = gamepad;
@@ -140,7 +140,7 @@ public class pedroPathingSubsystem extends SubsystemBase {
 
             @Override
             public void initialize() {
-            cornerLeft = alliance.equals(Alliance.RED) ? cornerLeft : cornerLeft.invert();
+                cornerLeft = alliance.equals(Alliance.RED) ? new Pose(7, 135) : new Pose(7, 135, Math.PI);
             }
 
             @Override

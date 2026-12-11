@@ -29,8 +29,8 @@ public class IntakeSubsystem extends SubsystemBase {
 
     public static double openPose = 0.53;
     public static double closePose = 0.43;
-    public static double flowerVert = 0.85;
-    public static double flowerHor = 0.23;
+    public static double flowerVert = 0.65;
+    public static double flowerHor = 0.;
 
     public Telemetry telemetry; // Objeto para telemetría
 

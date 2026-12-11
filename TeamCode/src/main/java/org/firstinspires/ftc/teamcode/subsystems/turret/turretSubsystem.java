@@ -18,8 +18,8 @@ public class turretSubsystem extends SubsystemBase {
     private static final double MAX_TARGET_ANGLE = 160.0;
 
     // Rango físico real del servo (350° en total, centrado en 0°)
-    private static final double SERVO_MIN_ANGLE = -175.0; // -350 / 2
-    private static final double SERVO_MAX_ANGLE = 175.0;  //  350 / 2
+    private static final double SERVO_MIN_ANGLE = -150.0; // -350 / 2
+    private static final double SERVO_MAX_ANGLE = 150.0;  //  350 / 2
 
     // Rango de señal en FTC (0.0 a 1.0)
     private static final double MIN_POSITION = 0.0;
@@ -77,4 +77,5 @@ public class turretSubsystem extends SubsystemBase {
 
         // Ejecución continua si se requiere en el futuro
     }
+
 }

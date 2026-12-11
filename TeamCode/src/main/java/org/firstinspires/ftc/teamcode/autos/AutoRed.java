@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.autos;
+/*package org.firstinspires.ftc.teamcode.autos;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
@@ -16,7 +16,11 @@ import org.firstinspires.ftc.teamcode.Utilities.OpModeCommand;
 
 
 public class AutoRed extends OpModeCommand {
+    @Override
+    public void initialize() {
 
+    }
+/*
     private Command autoCommand;
 
     public AutoRed(Alliance alliance) {
@@ -25,7 +29,7 @@ public class AutoRed extends OpModeCommand {
 
     @Override
     public void initialize() {
-        pedroSb.follower.setPose(start);
+        //pedroSb.follower.setPose(start);
 
         new SequentialCommandGroup(
                 pedroSb.followPathCmd(initShoot()),
@@ -69,5 +73,5 @@ public class AutoRed extends OpModeCommand {
     public Path park() {
         return Paths.curve(parkStart, parkControl1, park).linear(parkStart, park);
     }
+*/
 
-}
