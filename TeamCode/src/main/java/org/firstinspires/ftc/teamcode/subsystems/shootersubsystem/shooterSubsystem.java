@@ -106,6 +106,8 @@ public class shooterSubsystem extends SubsystemBase {
     telemetry.addData("shooterTarget", sTarget);
     telemetry.addData("shooterVel", motorVel);
 
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("shooterTarget", sTarget);
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addData("shooterVel", motorVel);
     }
 
     public void setShooterTarget(double target) {
